@@ -1,7 +1,8 @@
+import {useAppData} from '../context/AppData.jsx';
 import {Link,useNavigate} from 'react-router-dom';
 import {useState} from 'react';
-import {heroSlides,products} from '../data/products.js';
-export default function Hero({addToCart}){const navigate=useNavigate();const [index,setIndex]=useState(0);const slide=heroSlides[index];const setHeroSlide=setIndex;const nextHeroSlide=()=>setIndex(i=>(i+1)%heroSlides.length);const prevHeroSlide=()=>setIndex(i=>(i+heroSlides.length-1)%heroSlides.length);const quickAddCurrentHero=()=>addToCart(products.find(p=>p.name===slide.title));const quickOrderCurrentHero=()=>navigate('/pedido?product='+encodeURIComponent(slide.title));return (<section className="w-full relative overflow-hidden bg-surface pt-6 pb-16 lg:pb-24" id="inicio">
+import {heroSlides} from '../data/products.js';
+export default function Hero({addToCart}){const {products}=useAppData();const navigate=useNavigate();const [index,setIndex]=useState(0);const slide=heroSlides[index];const setHeroSlide=setIndex;const nextHeroSlide=()=>setIndex(i=>(i+1)%heroSlides.length);const prevHeroSlide=()=>setIndex(i=>(i+heroSlides.length-1)%heroSlides.length);const quickAddCurrentHero=()=>addToCart(products.find(p=>p.name===slide.title));const quickOrderCurrentHero=()=>navigate('/pedido?product='+encodeURIComponent(slide.title));return (<section className="w-full relative overflow-hidden bg-surface pt-6 pb-16 lg:pb-24" id="inicio">
 <div className="max-w-container-max mx-auto px-gutter-mobile lg:px-gutter-desktop">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
