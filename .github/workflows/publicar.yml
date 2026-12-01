@@ -1,0 +1,154 @@
+name: Publicar Lush Latte
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+
+    env:
+      VITE_SUPABASE_URL: https://zjomyvtbfhtzamkbugrq.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Ordenar archivos del proyecto
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+
+          root = Path(".")
+          mapping = {
+              "App.jsx": "src/App.jsx",
+              "main.jsx": "src/main.jsx",
+              "index.css": "src/index.css",
+              "AppData.jsx": "src/context/AppData.jsx",
+              "logic.js": "src/logic.js",
+              "orderValidation.js": "src/orderValidation.js",
+              "orderData.js": "src/lib/orderData.js",
+              "orders.js": "src/lib/orders.js",
+              "supabase.js": "src/lib/supabase.js",
+              "products.js": "src/data/products.js",
+              "image-sources.json": "src/data/image-sources.json",
+              "fonts.css": "public/fonts.css",
+              "Lush_Latte_ER_CRUD.pdf": ".docs/ER-CRUD/Lush_Latte_ER_CRUD.pdf",
+          }
+
+          components = [
+              "About", "Account", "CartDrawer", "Contact", "Footer",
+              "Header", "Hero", "Locations", "Menu", "Modal",
+              "MyOrders", "OrderForm", "ProductCard",
+          ]
+          for name in components:
+              mapping[name + ".jsx"] = "src/components/" + name + ".jsx"
+
+          patterns = {
+              "font-*.ttf": "public/fonts",
+              "product-*.jpg": "public/images",
+              "*.test.js": "tests",
+              "*.test.mjs": "tests",
+              "20*_lush*.sql": "supabase/migrations",
+              "H4-*.txt": "evidencia",
+              "0[1-4]-*.png": "evidencia",
+          }
+          for pattern, folder in patterns.items():
+              for file in root.glob(pattern):
+                  mapping[file.name] = folder + "/" + file.name
+
+          for name in ["ANALISIS.md", "CHECKLIST.md", "GUIA_VIDEO.md", "PRUEBAS_REMOTAS.md"]:
+              mapping[name] = ".docs/supabase-integration/" + name
+          mapping["pruebas-debate3.txt"] = "evidencia/pruebas-debate3.txt"
+
+          for source, target in mapping.items():
+              source, target = Path(source), Path(target)
+              if source.is_file():
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  source.replace(target)
+
+          ignore = Path(".gitignore")
+          text = ignore.read_text() if ignore.exists() else ""
+          for entry in [
+              "node_modules/", "dist/", ".env", ".env.*",
+              "!.env.example", "supabase/.temp/", "supabase/.branches/", "*.log",
+          ]:
+              if entry not in text.splitlines():
+                  text += "\n" + entry
+          ignore.write_text(text.strip() + "\n")
+
+          Path(".env.example").write_text(
+              "VITE_SUPABASE_URL=https://zjomyvtbfhtzamkbugrq.supabase.co\n"
+              "VITE_SUPABASE_PUBLISHABLE_KEY=\n"
+          )
+
+          required = [
+              "src/App.jsx", "src/context/AppData.jsx", "src/lib/supabase.js",
+              "src/components/Account.jsx", "src/components/MyOrders.jsx",
+              "package-lock.json",
+          ]
+          missing = [name for name in required if not Path(name).is_file()]
+          if missing:
+              raise SystemExit("Faltan archivos: " + ", ".join(missing))
+          print("Estructura React y Supabase preparada.")
+          PYTHON
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Comprobar variable de Supabase
+        run: |
+          case "$VITE_SUPABASE_PUBLISHABLE_KEY" in
+            sb_publishable_*) ;;
+            *) echo "::error::Revisa la variable VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1 ;;
+          esac
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Comprobar proyecto
+        run: npm test && npm run test:db
+
+      - name: Compilar pagina
+        run: npm run build -- --base="/${{ github.event.repository.name }}/"
+
+      - name: Guardar estructura ordenada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git add src public tests supabase .docs evidencia .env.example .gitignore
+          if ! git diff --cached --quiet; then
+            git commit -m "Organizar la version React y Supabase para publicar"
+            git push origin HEAD:main
+          fi
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Subir pagina compilada
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: dist
+
+      - name: Publicar pagina
+        id: publicar
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
