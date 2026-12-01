@@ -1,0 +1,32 @@
+-- Datos académicos iniciales; se cargan con esta migración, no dependen de seed.sql.
+insert into public.productos(id,nombre,categoria,precio_base,imagen,descripcion) values
+('c1','Espresso','clasicos','10','images/product-07.jpg','Doble extracción pura, crema densa y notas achocolatadas.'),
+('c2','Americano','clasicos','12','images/product-08.jpg','Doble shot estirado con agua caliente a 92°C.'),
+('c3','Cortado','clasicos','15','images/product-09.jpg','Partes iguales de café intenso y leche vaporizada sedosa.'),
+('c4','Capuccino','clasicos','18','images/product-10.jpg','Microespuma cremosa con espolvoreado opcional de canela.'),
+('c5','Latte','clasicos','20','images/product-11.jpg','Textura láctea suave y espresso balanceado de altura.'),
+('c6','Mocha','clasicos','24','images/product-12.jpg','Cacao orgánico boliviano con espresso y leche aterciopelada.'),
+('e1','Flat White','especiales','22','images/product-13.jpg','Ristretto doble con microespuma fina y densa.'),
+('e2','Vainilla Latte','especiales','25','images/product-14.jpg','Con infusión natural de vainas de vainilla seleccionadas.'),
+('e3','Caramel Macchiato','especiales','28','images/product-15.jpg','Vainilla, leche espumada, espresso vertido y toffee.'),
+('e4','Cinnamon Latte','especiales','28','images/product-16.jpg','Espresso con reducción de canela ceilán y nuez moscada.'),
+('e5','Lush Latte Signature','especiales','32','images/product-03.jpg','Nuestra creación emblema con caramelo salado y vainilla.'),
+('e6','Café Filtrado V60','especiales','30','images/product-01.jpg','Extracción lenta por goteo que exalta notas a jazmín y frutas.'),
+('f1','Iced Strawberry Matcha','frios','32','images/product-04.jpg','Coulis fresco de frutillas de Cochabamba y té verde puro.'),
+('f2','Matcha Latte Ceremonial','frios','28','images/product-17.jpg','Matcha japonés batido a mano con chasen de bambú.'),
+('f3','Cold Brew Caranavi','frios','25','images/product-18.jpg','Infusión en frío durante 18 horas, refrescante y bajo en acidez.'),
+('f4','Iced Americano','frios','15','images/product-19.jpg','Espresso doble sobre cubos de hielo transparentes.'),
+('f5','Iced Latte Fresco','frios','22','images/product-11.jpg','Doble espresso vertido sobre leche bien helada.'),
+('fr1','Frappé de Caramelo','frappes','35','images/product-06.jpg','Toffee casero, espresso batido y copete de crema.'),
+('fr2','Frappé de Mocha','frappes','38','images/product-20.jpg','Cacao artesanal y doble shot granizado.'),
+('fr3','Frappé de Pistacho','frappes','42','images/product-21.jpg','Pasta pura de pistacho tostado, leche y café de autor.'),
+('d1','Tostada de Palta y Huevo','desayunos','28','images/product-05.jpg','Masa madre de fermentación natural con huevo de granja.'),
+('d2','Croissant de Mantequilla','desayunos','15','images/product-22.jpg','Hojaldre francés crujiente horneado cada mañana.'),
+('d3','Cookie Artesanal','desayunos','10','images/product-23.jpg','Trozos fundidos de chocolate amargo al 70%.'),
+('d4','Bowl de Yogur y Granola','desayunos','25','images/product-24.jpg','Yogur griego, miel silvestre de valle y frutos rojos.'),
+('d5','Sándwich de Desayuno','desayunos','30','images/product-25.jpg','Pan brioche, huevos revueltos, queso andino y panceta.'),
+('d6','Pancakes con Fruta','desayunos','32','images/product-26.jpg','Tres esponjosos hotcakes con miel de maple y arándanos.'),
+('d7','Desayuno Lush Completo','desayunos','45','images/product-02.jpg','Capuccino, jugo de naranja, tostada y porción de fruta.'),
+('d8','Brunch para Compartir','desayunos','60','images/product-27.jpg','Selección completa para 2 personas con dos cafés incluidos.')
+on conflict(id) do nothing;
+insert into public.sucursales(id,nombre) values ('prado','Av. Ballivián (El Prado)'),('cala-cala','Cala Cala - Av. América'),('recoleta','Recoleta - Plaza Quintanilla') on conflict(id) do nothing;
