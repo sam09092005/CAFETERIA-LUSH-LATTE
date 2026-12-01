@@ -1,0 +1,25 @@
+
+> lush-latte-react@1.0.0 test:db
+> node --test tests/database.test.mjs
+
+▶ Migraciones y permisos en PostgreSQL local (PGlite; no es Supabase remoto)
+  ✔ catálogos remotos públicos de lectura; 28 productos y 3 sucursales (7.222331ms)
+  ✔ A crea pedido con configuración, acompañamiento e importe del servidor (17.254185ms)
+  ✔ reintento idéntico devuelve el mismo pedido; cambio con request_id repetido falla (2.254633ms)
+  ✔ edición del propietario mantiene precio y prohíbe cambiar propietario o total (3.01446ms)
+  ✔ API no permite insertar pedidos/ítems directamente (1.006299ms)
+  ✔ cantidades, precios manipulados, extras duplicados y opciones desconocidas se rechazan (5.838894ms)
+  ✔ un ítem inválido después de uno válido no deja pedido parcial (1.485793ms)
+  ✔ nombre y retiro inválidos se rechazan también en la base (3.329927ms)
+  ✔ B no lee ni modifica ni elimina pedido/ítems de A (3.0537ms)
+  ✔ B puede crear y consultar su propio pedido (1.873198ms)
+  ✔ A elimina su pedido y se verifica cascada; B se conserva (2.98133ms)
+✔ Migraciones y permisos en PostgreSQL local (PGlite; no es Supabase remoto) (1918.129758ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2033.589149

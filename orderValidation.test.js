@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateOrder} from '../src/orderValidation.js';
+const valid = {name:'María José',phone:'71234567'};
+test('rechaza nombre con solo espacios',()=>{const r=validateOrder({...valid,name:'   '});assert.equal(r.valid,false);assert.ok(r.errors.name)});
+test('rechaza teléfono con letras',()=>{const r=validateOrder({...valid,phone:'abcdefgh'});assert.equal(r.valid,false);assert.ok(r.errors.phone)});
+test('rechaza teléfono demasiado corto',()=>assert.equal(validateOrder({...valid,phone:'7123456'}).valid,false));
+test('rechaza teléfono demasiado largo',()=>assert.equal(validateOrder({...valid,phone:'712345678'}).valid,false));
+test('rechaza prefijo fuera de la regla',()=>assert.equal(validateOrder({...valid,phone:'51234567'}).valid,false));
+test('acepta datos válidos y nombre con tildes',()=>assert.equal(validateOrder(valid).valid,true));
+test('normaliza espacios del nombre',()=>assert.deepEqual(validateOrder({...valid,name:'  María   José  '}).values,valid));
+test('acepta guion y apóstrofo en el nombre',()=>assert.equal(validateOrder({...valid,name:"Ana-María O’Connor"}).valid,true));
+test('rechaza nombre de un carácter o más de 60',()=>{for(const name of ['A','A'.repeat(61)])assert.equal(validateOrder({...valid,name}).valid,false)});
+test('rechaza prefijo internacional con mensaje claro',()=>assert.ok(validateOrder({...valid,phone:'+59171234567'}).errors.phone));

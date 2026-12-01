@@ -1,0 +1,13 @@
+
+> lush-latte-react@1.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 104 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.29 kB
+dist/assets/index-DYtK0Fwy.css   24.85 kB │ gzip:   5.39 kB
+dist/assets/index-DmH3kFMo.js   564.96 kB │ gzip: 161.73 kB
+✓ built in 1.84s

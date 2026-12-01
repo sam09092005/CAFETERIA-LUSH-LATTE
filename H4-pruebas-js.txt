@@ -1,0 +1,32 @@
+
+> lush-latte-react@1.0.0 test
+> node --test tests/*.test.js
+
+✔ Catálogo conserva 28 productos e identificadores únicos (1.121403ms)
+✔ Filtra categoría y búsqueda simultáneamente (0.933029ms)
+✔ Todos permite buscar en otras categorías y descripción (0.240703ms)
+✔ Borrar búsqueda devuelve solo categoría seleccionada (0.257188ms)
+✔ Carrito combina unidades y calcula total; reduce y elimina (0.476239ms)
+✔ Configuraciones diferentes se conservan como líneas separadas (0.19245ms)
+✔ retiro convierte el día de Bolivia, incluso al cambiar el día UTC (26.274435ms)
+✔ payload elimina precios, propietario y textos de presentación (0.784043ms)
+✔ mismo intento conserva request_id; cambiar payload genera uno nuevo (0.174834ms)
+✔ error de red produce mensaje útil y no éxito (0.259392ms)
+✔ rechaza nombre con solo espacios (1.760728ms)
+✔ rechaza teléfono con letras (0.92733ms)
+✔ rechaza teléfono demasiado corto (0.501687ms)
+✔ rechaza teléfono demasiado largo (0.190437ms)
+✔ rechaza prefijo fuera de la regla (0.189927ms)
+✔ acepta datos válidos y nombre con tildes (0.181414ms)
+✔ normaliza espacios del nombre (0.768059ms)
+✔ acepta guion y apóstrofo en el nombre (1.021872ms)
+✔ rechaza nombre de un carácter o más de 60 (0.31116ms)
+✔ rechaza prefijo internacional con mensaje claro (0.349066ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.572452

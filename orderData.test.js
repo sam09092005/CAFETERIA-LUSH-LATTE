@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pickupISO,cleanLines,requestFor,errorMessage} from '../src/lib/orderData.js';
+test('retiro convierte el día de Bolivia, incluso al cambiar el día UTC',()=>{const now=new Date('2026-11-24T02:00:00Z');assert.equal(pickupISO('Mañana','08:30',now),'2026-11-24T12:30:00.000Z');assert.throws(()=>pickupISO('Hoy','08:30',now),/futura/);});
+test('payload elimina precios, propietario y textos de presentación',()=>{assert.deepEqual(cleanLines([{id:'c5',qty:2,price:.01,usuario_id:'intruso',configuration:{notas:'Texto'}}]),[{producto_id:'c5',cantidad:2,configuracion:{notas:'Texto'}}]);assert.throws(()=>cleanLines([{id:'c5',qty:11}]),/10/);assert.throws(()=>cleanLines([]));});
+test('mismo intento conserva request_id; cambiar payload genera uno nuevo',()=>{const a=requestFor({a:1},null,()=> 'primero');assert.equal(requestFor({a:1},a).id,'primero');assert.equal(requestFor({a:2},a,()=> 'segundo').id,'segundo');});
+test('error de red produce mensaje útil y no éxito',()=>{assert.match(errorMessage(new Error('Failed to fetch')),/Conservamos los datos/);});
